@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link rel="icon" type="image/jpeg" href="images/img.jpg">
+
+    <title>Allhmfdlh</title>
+</head>
+<style>
+    
+:root{
+    --red: #e10600;
+    --black: #0b0b0b;
+    --white: #ffffff;
+    --gray: #b5b5b5;
+}
+
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+
+body{
+    background-color: var(--black);
+    color: var(--white);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    padding-top: 20px;
+}
+
+
+header{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 999;
+    background: rgba(11, 11, 11, 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(225,6,0,0.25);
+}
+
+.head{
+    height: 80px;
+    padding: 0 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo h1{
+    font-family: 'Orbitron', sans-serif;
+    font-size: 26px;
+    letter-spacing: 2px;
+}
+
+.logo h1 span{
+    color: var(--red);
+    text-shadow: 0 0 12px rgba(225,6,0,0.7);
+}
+
+.links{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.link-ul{
+    display: flex;
+    gap: 26px;
+    padding: 12px 30px;
+    border-radius: 40px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(225, 6, 0, 0.45);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px rgba(225,6,0,0.25);
+}
+
+.link-ul li{
+    list-style: none;
+}
+
+.link-ul li a{
+    position: relative;
+    text-decoration: none;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 6px 4px;
+    transition: 0.3s ease;
+}
+
+.link-ul li a::after{
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    width: 0%;
+    height: 2px;
+    background: var(--red);
+    transform: translateX(-50%);
+    transition: 0.3s ease;
+    box-shadow: 0 0 10px rgba(225,6,0,0.8);
+}
+
+.link-ul li a:hover{
+    color: var(--red);
+    text-shadow: 0 0 10px rgba(225,6,0,0.8);
+}
+
+.link-ul li a:hover::after{
+    width: 100%;
+}
+
+.link-ul li a.active{
+    color: var(--red);
+}
+
+.link-ul li a.active::after{
+    width: 100%;
+}
+.sco-ul{
+    display: flex;
+    gap: 16px;
+}
+
+.sco-ul li{
+    list-style: none;
+}
+
+.sco-ul li a{
+    color: var(--white);
+    font-size: 18px;
+    transition: 0.3s ease;
+}
+
+.sco-ul li a:hover{
+    color: var(--red);
+    text-shadow: 0 0 15px rgba(225,6,0,0.9);
+}
+
+
+.main{
+    margin: 140px 180px;
+}
+
+.container{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 100px;
+    flex-wrap: wrap;
+}
+
+
+.hi h1{
+    color: var(--white);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 48px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.main h3{
+    font-family: 'Orbitron', sans-serif;
+    color: var(--red);
+    font-size: 40px;
+    margin-bottom: 25px;
+}
+
+.main p{
+    color: var(--gray);
+    line-height: 1.8;
+    max-width: 520px;
+    margin-bottom: 40px;
+}
+
+
+.btn{
+    display: flex;
+    gap: 20px;
+}
+
+.btn a{
+    text-decoration: none;
+    color: var(--white);
+    border: 1px solid var(--red);
+    padding: 12px 30px;
+    border-radius: 30px;
+    transition: 0.3s ease;
+}
+
+.btn a:first-child{
+        background:var(--red);
+        box-shadow:0 0 18px rgba(225,6,0,0.6);
+}
+
+.btn a:hover{
+    background: var(--red);
+    box-shadow: 0 0 20px var(--red);
+}
+
+.Me{
+    position: relative;
+    width: 380px;
+    height: 380px;
+}
+
+
+.Me img{
+    width: 280px;
+    border-radius: 50%;
+    border: 3px solid var(--red);
+    box-shadow: 0 0 40px rgba(225,6,0,0.6);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+}
+
+
+.orbit{
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    animation: spin 18s linear infinite;
+    z-index: 1;
+}
+
+
+.icon{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 42px;
+    height: 42px;
+    background: var(--black);
+    border: 1px solid var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--white);
+    cursor: pointer;
+    transform-origin: 0 0;
+    transition: 0.3s ease;
+}
+
+.icon:hover{
+    background: var(--red);
+    box-shadow: 0 0 15px var(--red);
+}
+
+
+.html   { transform: rotate(0deg)   translate(190px); }
+.unity  { transform: rotate(51deg)  translate(190px); }
+.java   { transform: rotate(103deg) translate(190px); }
+.C      { transform: rotate(154deg) translate(190px); }
+.figma  { transform: rotate(206deg) translate(190px); }
+.js     { transform: rotate(257deg) translate(190px); }
+.css    { transform: rotate(309deg) translate(190px); }
+
+
+.html i{ color:#e34f26; }
+.css i{ color:#1572b6; }
+.js i{ color:#f7df1e; }
+.java i{ color:#007396; }
+.unity i{ color:#ffffff; }
+.figma i{ color:#f24e1e; }
+.C i{ color:#a8b9cc; }
+
+
+@keyframes spin{
+    from{
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to{
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+
+@keyframes spin{
+    from{
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to{
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+
+
+.about{
+    padding: 120px 180px;
+}
+
+.section-title{
+    margin-bottom: 20px;
+}
+
+.about-content{
+    display: flex;
+    align-items: center;
+    gap: 200px;
+}
+
+.about-img img{
+    width: 400px;
+    border-radius: 25px;
+}
+
+.about-text{
+    max-width: 500px;
+    position: relative;
+}
+
+.about-text p{
+    color: var(--gray);
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+
+.about-main{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.skils{
+    display: flex;
+    gap: 20px;
+}
+
+.etud{
+    border: 2px solid var(--red);
+    border-radius: 10px;
+    padding: 20px;
+    width: 100%;
+}
+
+.etud h3{
+    font-family: 'Orbitron', sans-serif;
+    color: var(--red);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.etud p{
+    color: var(--gray);
+    line-height: 1.6;
+}
+
+.exp{
+    border: 2px solid var(--red);
+    border-radius: 10px;
+    padding: 20px;
+    width: 100%;
+}
+
+.exp h3{
+    font-family: 'Orbitron', sans-serif;
+    color: var(--red);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.exp p{
+    color: var(--gray);
+    line-height: 1.6;
+}
+
+.soft{
+    border: 2px solid var(--red);
+    border-radius: 10px;
+    padding: 20px;
+    width: 100%;
+}
+
+.soft h3{
+    font-family: 'Orbitron', sans-serif;
+    color: var(--red);
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.soft p{
+    color: var(--gray);
+    line-height: 1.6;
+}
+.projects{
+    padding: 120px 180px;
+}
+
+
+
+.section-title{
+    font-family: 'Orbitron', sans-serif;
+    font-size: 42px;
+    margin-bottom: 70px;
+    text-align: center;
+    position: relative;
+}
+
+.section-title::after{
+    content: '';
+    width: 70px;
+    height: 3px;
+    background: var(--red);
+    display: block;
+    margin: 15px auto 0;
+}
+
+
+.projects-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+}
+
+
+.project-card{
+    background: #0f0f0f;
+    border: 1px solid rgba(225,6,0,0.35);
+    border-radius: 18px;
+    overflow: hidden;
+    transition: 0.4s ease;
+}
+
+.project-card:hover{
+    transform: translateY(-12px);
+    box-shadow: 0 0 35px rgba(225,6,0,0.45);
+}
+
+
+.project-image{
+    height: 190px;
+    overflow: hidden;
+}
+
+.project-image img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.6s ease;
+}
+
+.project-card:hover .project-image img{
+    transform: scale(1.1);
+}
+
+
+.project-content{
+    padding: 25px;
+}
+
+.project-content h3{
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.project-content p{
+    font-size: 14px;
+    color: var(--gray);
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+
+.project-tech{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.project-tech span{
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--red);
+}
+
+
+.project-actions{
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.project-actions a{
+    text-decoration: none;
+    font-size: 13px;
+    padding: 8px 18px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: 0.3s ease;
+}
+
+.btn-demo{
+    border: 1px solid var(--red);
+    color: var(--white);
+}
+
+.btn-demo:hover{
+    background: var(--red);
+    box-shadow: 0 0 18px rgba(225,6,0,0.6);
+}
+
+.btn-github{
+    border: 1px solid #444;
+    color: #fff;
+}
+
+.btn-github i{
+    font-size: 14px;
+}
+
+.btn-github:hover{
+    background: #111;
+    box-shadow: 0 0 15px rgba(255,255,255,0.15);
+}
+
+
+#contact{
+    padding: 120px 180px;
+}
+
+.contact-content{
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+}
+
+
+.contact-info p{
+    color: var(--gray);
+    line-height: 1.8;
+    margin-bottom: 35px;
+}
+
+.contact-details{
+    margin-bottom: 35px;
+}
+
+.contact-item{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    color: var(--white);
+}
+
+.contact-item svg{
+    color: var(--red);
+    filter: drop-shadow(0 0 6px rgba(225,6,0,0.6));
+}
+
+
+.social-links{
+    display: flex;
+    gap: 18px;
+}
+
+.social-link{
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    transition: 0.3s ease;
+}
+
+.social-link:hover{
+    background: var(--red);
+    box-shadow: 0 0 20px rgba(225,6,0,0.6);
+    transform: scale(1.12);
+}
+
+
+.contact-form{
+    background: #0f0f0f;
+    border: 1px solid rgba(225,6,0,0.35);
+    border-radius: 18px;
+    padding: 35px;
+    box-shadow: 0 0 35px rgba(225,6,0,0.25);
+}
+
+.form-group{
+    margin-bottom: 22px;
+}
+
+.form-group input,
+.form-group textarea{
+    width: 100%;
+    padding: 14px 16px;
+    background: transparent;
+    border: 1px solid rgba(225,6,0,0.35);
+    border-radius: 10px;
+    color: var(--white);
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder{
+    color: var(--gray);
+}
+
+.form-group input:focus,
+.form-group textarea:focus{
+    outline: none;
+    border-color: var(--red);
+    box-shadow: 0 0 15px rgba(225,6,0,0.5);
+}
+
+
+.contact-form button{
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    padding: 12px 32px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+.contact-form button:hover{
+    box-shadow: 0 0 25px rgba(225,6,0,0.7);
+    transform: translateY(-2px);
+}
+
+
+.footer {
+    background: #0d0d0d;
+    color: #aaa;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 60px;
+}
+
+.footer p {
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+.footer-social a {
+    color: #aaa;
+    margin: 0 10px;
+    font-size: 18px;
+    transition: 0.3s;
+    text-decoration: none;
+}
+
+.footer-social a:hover {
+    color: var(--red);
+    text-shadow: 0 0 15px rgba(225,6,0,0.6);
+}
+
+@media (max-width: 1440px){
+    .Me img{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+}
+
+
+@media (min-width: 601px) and (max-width: 1024px){
+    .head{ flex-direction: column-reverse; gap: 14px; }
+    .link-ul, .sco-ul{ display: none; }
+    .main{ margin: 70px 20px; }
+    .container{ flex-direction: column-reverse; text-align: center; }
+}
+
+ 
+
+@media (max-width: 600px){
+
+    body{
+        overflow-x:hidden;
+    }
+
+    .head{
+        flex-direction:column;
+        gap:14px;
+        padding:18px 16px;
+    }
+
+    .logo h1{
+        font-size:22px;
+    }
+
+    .link-ul,
+    .sco-ul{
+        display:none;
+    }
+
+    .main{
+        margin:60px 14px 40px;
+    }
+
+    .container{
+        flex-direction:column-reverse;
+        align-items:center;
+        text-align:center;
+        gap:34px;
+    }
+
+    .hi h3{
+        font-size:14px;
+        letter-spacing:1.5px;
+    }
+
+    .main h4{
+        font-size:27px;
+        line-height:1.25;
+        margin-bottom:16px;
+    }
+
+    .main p{
+        font-size:13.5px;
+        line-height:1.65;
+        max-width:320px;
+        margin:0 auto 28px;
+    }
+
+    .btn{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:14px;
+    }
+
+    .btn a{
+        width:100%;
+        max-width:280px;
+        padding:14px 0;
+        font-size:14px;
+        font-weight:500;
+        border-radius:32px;
+        text-align:center;
+        letter-spacing:0.4px;
+    }
+
+    .btn a:first-child{
+        background:var(--red);
+        box-shadow:0 0 18px rgba(225,6,0,0.6);
+    }
+
+    .btn a:last-child{
+        background:transparent;
+        border:1px solid var(--red);
+    }
+
+    .btn a:active{
+        transform:scale(0.97);
+    }
+
+    .Me{
+        width:200px;
+        height:200px;
+    }
+
+    .Me img{
+        width:145px;
+        height:145px;
+    }
+
+    .orbit{
+        width:200px;
+        height:200px;
+        animation-duration:32s;
+    }
+
+    .icon{
+        width:26px;
+        height:26px;
+        font-size:12px;
+    }
+
+    .html  { transform: rotate(0deg)   translate(100px); }
+    .unity { transform: rotate(51deg)  translate(100px); }
+    .java  { transform: rotate(103deg) translate(100px); }
+    .C     { transform: rotate(154deg) translate(100px); }
+    .figma { transform: rotate(206deg) translate(100px); }
+    .js    { transform: rotate(257deg) translate(100px); }
+    .css   { transform: rotate(309deg) translate(100px); }
+
+    .projects{
+        padding:70px 14px 50px;
+    }
+
+    .section-title{
+        font-size:28px;
+        margin-bottom:44px;
+    }
+
+    .projects-grid{
+        grid-template-columns:1fr;
+        gap:22px;
+    }
+
+    .project-image{
+        height:150px;
+    }
+
+    .project-content h3{
+        font-size:17px;
+    }
+
+    .project-content p{
+        font-size:13px;
+        line-height:1.55;
+    }
+
+    .project-actions{
+        justify-content:center;
+        gap:10px;
+    }
+
+    .project-actions a{
+        font-size:12px;
+        padding:8px 16px;
+    }
+
+    .footer{
+        padding:18px 10px;
+    }
+
+    .footer p{
+        font-size:12px;
+    }
+}
+
+</style>
+<body>
+    <header class="head">
+        <div class="logo">
+            <h1><span>A</span>llhmfdlh.</h1>
+        </div>
+        <div class="links">
+            <ul class="link-ul">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+        <div class="sco">
+            <ul class="sco-ul">
+                <li><a href="https://github.com/lilpsyaa"><i class="fa-brands fa-github"></i></a></li>
+                <li><a href="https://www.instagram.com/allhmfdlh/" target="_blank"><i class="fa-brands fa-instagram"></i></a></li>
+                <li><a href="https://mail.google.com/mail/u/0/#inbox?compose=DmwnWrRmVPLZVvDvHGwfJvMpnqrbvjQkcNlvzFsjZhXQptrKqGJGDpxbrHbVJlWjxHbkjrVLrFjQ"><i class="fa-solid fa-envelope"></i></a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section class="main" id="home">
+        <div class="container">
+            <div class="content">
+                <div class="hi">
+                    <h1>Hi, I'm Alham</h1>
+                </div>
+                <h3>Fullstack Developer</h3>
+                <p>I create beutiful, function, and user-centerd digital experiences. With <br>
+                   2+ years of experiences in web Development, I bring ideas to life through <br>
+                   clean code and thoughtful design
+                </p> 
+                <div class="btn">
+                    <a href="#fot">Hire Me</a>
+                    <a href="#projects">Contact Me</a>
+                </div>
+            </div>
+            <div class="Me">
+                <div class="orbit">
+                    <span class="icon html"><i class="fa-brands fa-html5"></i></span>
+                    <span class="icon unity"><i class="fa-brands fa-unity"></i></span>
+                    <span class="icon java"><i class="fa-brands fa-java"></i></span>
+                    <span class="icon C"><i class="fa-solid fa-c"></i></span>
+                    <span class="icon figma"><i class="fa-brands fa-figma"></i></span>
+                    <span class="icon js"><i class="fa-brands fa-js"></i></span>
+                    <span class="icon css"><i class="fa-brands fa-css3"></i></span>
+                </div>
+            <img src="images/3150-copy.jpeg" alt="My Photo">
+            </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-content">
+            <div class="about-img">
+                <img src="images/3151.jpeg" alt="My Photo">
+            </div>
+            <div class="about-main">
+                <div class="about-text">
+                    <p>Hai, I'm Alham! 👋</p>
+                    <p>I'm a developer who believes that good code is code that solves problems. I help businesses and individuals transform their visions into functional web applications and software.</p>
+                    <p>What I do? <br>✅ Building Responsive Websites <br>✅ Developing Custom Applications <br>✅ System & Database Optimization</p>
+                    <p>I combine programming logic with an aesthetic design touch. If you're looking for a detail-oriented and communicative technical partner, you've come to the right place.</p>
+                </div>
+                <div class="skils">
+                    <div class="etud">
+                        <h3>Education</h3>
+                        <p>2024 - Present</p>
+                        <p>SMK Assalaam Bandung</p>
+                    </div>
+                    <div class="exp">
+                        <h3>Experience</h3>
+                        <p>2024 - Present</p>
+                        <p>fullstack Developer</p>
+                    </div>
+                    <div class="soft">
+                        <h3>Software</h3>
+                        <p>Visual Studio Code, Figma, Git & GitHub, PhpMyAdmin, Laragon.</p>
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <h2 class="section-title">Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-image">
+                    <img src="images/Screenshot (35).png" alt="Portfolio Website">
+                    </div>
+                    <div class="project-content">
+                       <h3>Portfolio Website</h3>
+                       <p>Modern responsive portfolio with smooth animations and clean UI.</p>
+                       <div class="project-tech">
+                        <span>HTML</span>
+                        <span>CSS</span>
+                        <!-- <span>JS</span> -->
+                    </div>
+
+
+                    <div class="project-actions">
+                        <a href="https://github.com/lilpsyaa/portofolio" class="btn-github" target="_blank">
+                        <i class="fa-brands fa-github"></i> GitHub</a>
+                    </div>
+                </div>
+            </div>
+
+        <div class="project-card">
+             <div class="project-image">
+                <img src="images/figma.jpeg" alt="2D Game">
+            </div>
+
+            <div class="project-content">
+                <h3>E-commerce Website</h3>
+                <p>Modern online store with product filtering, cart, and payment system.</p>
+
+                <div class="project-tech">
+                    <span>PHP</span>
+                    <span>JavaScript</span>
+                    <span>Figma</span>
+                </div>
+
+                <div class="project-actions">
+                    <a href="https://github.com/lilpsyaa/E-commerce-Website" class="btn-github" target="_blank">
+                        <i class="fa-brands fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-image">
+                <img src="images/crud.jpeg" alt="AI Project">
+            </div>
+
+            <div class="project-content">
+                <h3>System Crud</h3>
+                <p>a website used to add, edit, and delete data.</p>
+
+                <div class="project-tech">
+                    <span>PHP</span>
+                </div>
+
+                <div class="project-actions">
+                    <a href="https://github.com/lilpsyaa/Crud" class="btn-github" target="_blank">
+                        <i class="fa-brands fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+         <!-- <div class="project-card">
+            <div class="project-image">
+                <img src="images/Task manager app.jpg" alt="AI Project">
+            </div>
+
+            <div class="project-content">
+                <h3>Task Manager</h3>
+                <p>A task management application that allows users to organize and prioritize tasks.</p>
+                <div class="project-tech">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JS</span>
+                </div>
+
+                <div class="project-actions">
+                    <a href="#" class="btn-demo" target="_blank">Live Demo</a>
+                    <a href="https://github.com/Saboo24/" class="btn-github" target="_blank">
+                        <i class="fa-brands fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+
+         <div class="project-card">
+            <div class="project-image">
+                <img src="images/Game Dashboard Design.jpg" alt="AI Project">
+            </div>
+
+            <div class="project-content">
+                <h3>Game Landing Page</h3>
+                <p>Landing page for a game with animations and parallax effects.</p>
+
+                <div class="project-tech">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>GSAP</span>
+                </div>
+
+                <div class="project-actions">
+                    <a href="#" class="btn-demo" target="_blank">Live Demo</a>
+                    <a href="https://github.com/Saboo24/" class="btn-github" target="_blank">
+                        <i class="fa-brands fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+        </div> -->
+<!-- 
+         <div class="project-card">
+            <div class="project-image">
+                <img src="images/Cleveroad.jpg" alt="AI Project">
+            </div>
+
+            <div class="project-content">
+                <h3>E-Commerce Website</h3>
+                <p>Modern online store with product filtering, cart, and payment system.</p>
+                <div class="project-tech">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JS</span>
+                    <span>MySQL</span>
+                </div> -->
+
+                <!-- <div class="project-actions">
+                    <a href="#" class="btn-demo" target="_blank">Live Demo</a>
+                    <a href="https://github.com/Saboo24/" class="btn-github" target="_blank">
+                        <i class="fa-brands fa-github"></i> GitHub
+                    </a>
+                </div>
+            </div>
+        </div>
+ -->
+    </div>
+    </section>
+    <h2 class="section-title">Get In Touch</h2>
+    <section class="section reveal" id="contact">
+            <div class="container">
+                <div class="contact-content">
+                    <div class="contact-info slide-in-left">
+                        <p>Let's collaborate! I am always open to discussing exciting projects and new opportunities.</p>
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                </svg>
+                                <span>muhammadalham1412@gmail.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M6.62 10.79c1.44 2.83 3.76 5.15 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+                                </svg>
+                                <span>+62 895400155010</span>
+                            </div>
+                            <div class="contact-item">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                                <span>Indonesia, Bandung</span>
+                            </div>
+                        </div>
+                        <div class="social-links">
+                            <a href="https://github.com/lilpsyaa" class="social-link" aria-label="GitHub" target="_blank">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                                </svg>
+                            </a>
+                            <a href="https://instagram.com/allhmfdlh" class="social-link" aria-label="Instagram" target="_blank">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                </svg>
+                            </a>
+                            <a href="https://wa.me/62895400155010" class="social-link" aria-label="WhatsApp" target="_blank">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="contact-form slide-in-right">
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <input type="text" placeholder="Your Name" required name="user_name">
+                            </div>
+                            <div class="form-group">
+                                <input type="email" placeholder="Your Email" required name="user_email">
+                            </div>
+                            <div class="form-group">
+                                <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+                            </div>
+                            <button type="submit" class="btn">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+<footer class="footer" id="fot">
+    <p>© 2026 Allhmfdlh. All rights reserved.</p>
+
+    <div class="footer-social">
+        <a href="https://github.com/lilpsyaa" target="_blank">
+            <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://www.instagram.com/allhmfdlh/" target="_blank">
+            <i class="fa-brands fa-instagram"></i>
+        </a>
+        <!-- <a href="https://discord.com/users/805123459566010417" target="_blank">
+            <i class="fa-brands fa-discord"></i>
+        </a> -->
+        <a href="https://mail.google.com/mail/u/0/#inbox?compose=DmwnWrRmVPLZVvDvHGwfJvMpnqrbvjQkcNlvzFsjZhXQptrKqGJGDpxbrHbVJlWjxHbkjrVLrFjQ">
+            <i class="fa-solid fa-envelope"></i>
+        </a>
+    </div>
+</footer>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const sections = document.querySelectorAll("section[id]");
+  const navLinks = document.querySelectorAll(".link-ul a");
+  const headerHeight = document.querySelector(".head").offsetHeight;
+
+  window.addEventListener("scroll", () => {
+    let current = "";
+
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - headerHeight - 20;
+      const sectionHeight = section.offsetHeight;
+
+      if (
+        window.scrollY >= sectionTop &&
+        window.scrollY < sectionTop + sectionHeight
+      ) {
+        current = section.getAttribute("id");
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === `#${current}`) {
+        link.classList.add("active");
+      }
+    });
+  });
+
+});
+</script>
+
+</body>
+</html>
